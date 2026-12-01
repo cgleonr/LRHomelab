@@ -1,0 +1,146 @@
+[
+	{
+		"id": "jellyfin",
+		"name": "Jellyfin",
+		"description": "Stream movies, shows and music",
+		"category": "Media",
+		"url": "#",
+		"status": "online",
+		"tags": ["video", "music", "streaming"]
+	},
+	{
+		"id": "immich",
+		"name": "Immich",
+		"description": "Photo and video backup",
+		"category": "Media",
+		"url": "#",
+		"status": "online",
+		"tags": ["photos", "backup"]
+	},
+	{
+		"id": "audiobookshelf",
+		"name": "Audiobookshelf",
+		"description": "Audiobooks and podcasts",
+		"category": "Media",
+		"url": "#",
+		"status": "planned",
+		"tags": ["books", "podcasts"]
+	},
+	{
+		"id": "nextcloud",
+		"name": "Nextcloud",
+		"description": "Files, calendar and contacts",
+		"category": "Productivity",
+		"url": "#",
+		"status": "online",
+		"tags": ["files", "sync", "calendar"]
+	},
+	{
+		"id": "paperless",
+		"name": "Paperless-ngx",
+		"description": "Scan, index and search documents",
+		"category": "Productivity",
+		"url": "#",
+		"status": "offline",
+		"tags": ["documents", "ocr"]
+	},
+	{
+		"id": "vaultwarden",
+		"name": "Vaultwarden",
+		"description": "Self-hosted password manager",
+		"category": "Security",
+		"url": "#",
+		"status": "online",
+		"tags": ["passwords", "bitwarden"]
+	},
+	{
+		"id": "authentik",
+		"name": "Authentik",
+		"description": "Single sign-on for all apps",
+		"category": "Security",
+		"url": "#",
+		"status": "planned",
+		"tags": ["sso", "auth", "identity"]
+	},
+	{
+		"id": "pihole",
+		"name": "Pi-hole",
+		"description": "Network-wide ad blocking and DNS",
+		"category": "Network",
+		"url": "#",
+		"status": "online",
+		"tags": ["dns", "adblock"]
+	},
+	{
+		"id": "nginx-proxy-manager",
+		"name": "Nginx Proxy Manager",
+		"description": "Reverse proxy and SSL certificates",
+		"category": "Network",
+		"url": "#",
+		"status": "online",
+		"tags": ["proxy", "ssl", "domains"]
+	},
+	{
+		"id": "tailscale",
+		"name": "Tailscale",
+		"description": "Private access from anywhere",
+		"category": "Network",
+		"url": "#",
+		"status": "planned",
+		"tags": ["vpn", "remote"]
+	},
+	{
+		"id": "portainer",
+		"name": "Portainer",
+		"description": "Manage Docker containers",
+		"category": "Infrastructure",
+		"url": "#",
+		"status": "online",
+		"tags": ["docker", "containers"]
+	},
+	{
+		"id": "proxmox",
+		"name": "Proxmox",
+		"description": "Virtual machines and LXC",
+		"category": "Infrastructure",
+		"url": "#",
+		"status": "planned",
+		"tags": ["vm", "hypervisor"]
+	},
+	{
+		"id": "uptime-kuma",
+		"name": "Uptime Kuma",
+		"description": "Uptime checks and alerts",
+		"category": "Monitoring",
+		"url": "#",
+		"status": "online",
+		"tags": ["uptime", "alerts"]
+	},
+	{
+		"id": "grafana",
+		"name": "Grafana",
+		"description": "Dashboards for metrics and logs",
+		"category": "Monitoring",
+		"url": "#",
+		"status": "offline",
+		"tags": ["metrics", "dashboards"]
+	},
+	{
+		"id": "home-assistant",
+		"name": "Home Assistant",
+		"description": "Smart home automation",
+		"category": "Home",
+		"url": "#",
+		"status": "planned",
+		"tags": ["iot", "automation"]
+	},
+	{
+		"id": "gitea",
+		"name": "Gitea",
+		"description": "Self-hosted Git server",
+		"category": "Development",
+		"url": "#",
+		"status": "planned",
+		"tags": ["git", "code"]
+	}
+]
