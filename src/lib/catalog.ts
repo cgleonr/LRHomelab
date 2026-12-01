@@ -19,3 +19,23 @@ export interface App {
 }
 
 export const apps: App[] = rawApps as App[];
+
+/** Category names in the order they first appear in apps.json. */
+export const categories: string[] = [...new Set(apps.map((app) => app.category))];
+
+/** True when every word in the query appears in the app's name, description, category or tags. */
+export function matchesQuery(app: App, query: string): boolean {
+	const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+	if (words.length === 0) return true;
+	const haystack = [app.name, app.description, app.category, ...(app.tags ?? [])]
+		.join(' ')
+		.toLowerCase();
+	return words.every((word) => haystack.includes(word));
+}
+
+/** Apps that match the search text and the selected category (null means all categories). */
+export function filterApps(list: App[], query: string, category: string | null): App[] {
+	return list.filter(
+		(app) => (category === null || app.category === category) && matchesQuery(app, query)
+	);
+}
