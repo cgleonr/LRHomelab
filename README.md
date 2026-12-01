@@ -1,56 +1,51 @@
-# sv
+# LRHomelab
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A marketplace-style start page for the homelab: one tile per app, with search, category filters and a status badge.
 
-## Creating a project
+Built with SvelteKit and Tailwind CSS.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Run it
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
+Needs Node.js (LTS).
 
 ```sh
-# recreate this project
-npx sv@1.7.1 create --template minimal --types ts --add prettier tailwindcss="plugins:none" --install npm .
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+Then open http://localhost:5173. Press `/` to jump to the search box and `Esc` to clear it.
 
-To create a production version of your app:
+## Add or change apps
 
-```sh
-npm run build
+Every tile comes from `src/lib/apps.json`. Each entry looks like this:
+
+```json
+{
+	"id": "jellyfin",
+	"name": "Jellyfin",
+	"description": "Stream movies, shows and music",
+	"category": "Media",
+	"url": "http://192.168.1.10:8096",
+	"status": "online",
+	"icon": "/icons/jellyfin.svg",
+	"tags": ["video", "music"]
+}
 ```
 
-You can preview the production build with `npm run preview`.
+- `id` must be unique.
+- `status` is `online`, `offline` or `planned`. Planned apps are shown dimmed and are not clickable.
+- `icon` is optional. Put image files in `static/icons/` and reference them as `/icons/<file>`. Without an icon, the tile shows the app's initials.
+- `tags` are optional extra words for search.
+- Categories are built automatically from the `category` values, in the order they first appear.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+The entries currently in the file are placeholders.
+
+## Useful scripts
+
+| Command           | What it does                   |
+| ----------------- | ------------------------------ |
+| `npm run dev`     | Start the dev server           |
+| `npm run check`   | Type check the project         |
+| `npm run build`   | Build for production           |
+| `npm run preview` | Serve the production build     |
+| `npm run format`  | Format all files with Prettier |
