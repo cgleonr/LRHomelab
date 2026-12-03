@@ -1,5 +1,14 @@
 [
 	{
+		"id": "cookbook",
+		"name": "Cookbook",
+		"description": "The family's recipes",
+		"category": "Family",
+		"url": "/recipes",
+		"status": "online",
+		"tags": ["recipes", "food", "cooking"]
+	},
+	{
 		"id": "jellyfin",
 		"name": "Jellyfin",
 		"description": "Stream movies, shows and music",

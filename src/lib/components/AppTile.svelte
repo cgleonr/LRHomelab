@@ -31,6 +31,8 @@
 			.toUpperCase()
 	);
 	let clickable = $derived(app.status !== 'planned');
+	// Pages that are part of this site (like /recipes) open in the same tab.
+	let internal = $derived(app.url.startsWith('/'));
 
 	const statusLabel = { online: 'Online', offline: 'Offline', planned: 'Coming soon' };
 	const statusStyle = {
@@ -48,8 +50,8 @@
 <svelte:element
 	this={clickable ? 'a' : 'div'}
 	href={clickable ? app.url : undefined}
-	target={clickable ? '_blank' : undefined}
-	rel={clickable ? 'noopener noreferrer' : undefined}
+	target={clickable && !internal ? '_blank' : undefined}
+	rel={clickable && !internal ? 'noopener noreferrer' : undefined}
 	class={[
 		'group relative flex h-full flex-col rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 backdrop-blur-sm transition duration-200',
 		clickable

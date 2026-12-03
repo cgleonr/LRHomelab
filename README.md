@@ -2,7 +2,9 @@
 
 A marketplace-style start page for the homelab: one tile per app, with search, category filters and a status badge.
 
-Built with SvelteKit and Tailwind CSS.
+It also has a family **Cookbook** at `/recipes`, with accounts.
+
+Built with SvelteKit, Tailwind CSS, SQLite (Drizzle) and Better Auth.
 
 ## Run it
 
@@ -10,10 +12,37 @@ Needs Node.js (LTS).
 
 ```sh
 npm install
+cp .env.example .env      # then fill in BETTER_AUTH_SECRET (see below)
+npm run db:migrate        # creates local.db with all tables
+npm run user:create       # make your login
 npm run dev
 ```
 
 Then open http://localhost:5173. Press `/` to jump to the search box and `Esc` to clear it.
+
+For `BETTER_AUTH_SECRET`, any long random string works. One way to make one in PowerShell:
+
+```powershell
+[Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Max 256 }))
+```
+
+## Accounts
+
+Nobody can sign up from the website. To add someone (or reset a forgotten password), run:
+
+```sh
+npm run user:create
+```
+
+It asks for email, name and password. Anyone with an account can add, edit and delete recipes.
+
+To make **every** page require signing in, set `REQUIRE_LOGIN=true` in `.env` and restart the server.
+
+## Database
+
+- The data lives in `local.db` (not committed to git). Back up that file to back up everything.
+- After changing `src/lib/server/db/schema.ts`, run `npm run db:generate` to create a migration in `drizzle/`, then `npm run db:migrate` to apply it.
+- `npm run db:studio` opens a browser view of the tables.
 
 ## Add or change apps
 
